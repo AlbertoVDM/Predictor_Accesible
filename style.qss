@@ -1,0 +1,52 @@
+QMainWindow {
+    background-color: #f2f4f7;
+}
+
+QTextEdit {
+    background-color: white;
+    border: 2px solid #d6dce5;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 72px;
+    color: #222222;
+}
+
+QPushButton {
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QPushButton#actionButton {
+    border: 2px solid #6c6c6c;
+    background-color: #d9e6f2;
+}
+
+QPushButton {
+    border: 2px solid #8a8a8a;
+}
+
+QPushButton#keyButton:hover {
+    background-color: #d4dde7;
+}
+
+QPushButton#actionButton {
+    background-color: #e8e2d8;
+    color: #4d4033;
+}
+
+QPushButton#actionButton:hover {
+    background-color: #ddd5c8;
+}
+
+QPushButton#predictionButton {
+    background-color: #cfdceb;
+    color: #1f3552;
+}
+
+QPushButton#predictionButton:hover {
+    background-color: #c3d3e5;
+}
+
