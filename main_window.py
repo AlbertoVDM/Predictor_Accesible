@@ -211,7 +211,7 @@ class MainWindow(QMainWindow):
 
 
 
-    # ---------------- TEXT ----------------
+    # ---------------- TEXTO ----------------
     def insert_text(self, char):
         self.text_edit.setFocus()
         cursor = self.text_edit.textCursor()
@@ -252,7 +252,7 @@ class MainWindow(QMainWindow):
 
         self.text_edit.setTextCursor(cursor)
 
-    # ---------------- PREDICTIONS ----------------
+    # ---------------- PREDICCIONES ----------------
     def insert_prediction(self, word):
         cursor = self.text_edit.textCursor()
         cursor.select(cursor.WordUnderCursor)
@@ -308,7 +308,7 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout()
 
         try:
-            # 📂 Leer frases
+            #Leer frases
             with open("frases.txt", "r", encoding="utf-8") as f:
                 phrases = [line.strip() for line in f.readlines() if line.strip()]
 
