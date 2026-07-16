@@ -111,34 +111,54 @@ class MainWindow(QMainWindow):
         #toolbar_layout.addWidget(btn_min)
         #toolbar_layout.addWidget(btn_close)
 
-        btn_save_phrase= QPushButton("Guardar Frase")
-        btn_add_word = QPushButton("Guardar palabra")
-        btn_print = QPushButton("Imprimir")
-        btn_phrases = QPushButton("Frases")
-        btn_read = QPushButton("Leer")
+        self.btn_save_phrase= QPushButton("Guardar Frase")
+        self.btn_add_word = QPushButton("Guardar palabra")
+        self.btn_print = QPushButton("Imprimir")
+        self.btn_phrases = QPushButton("Frases")
+        self.btn_read = QPushButton("Leer")
 
-        for btn in [btn_save_phrase, btn_add_word, btn_print, btn_phrases, btn_read]:
+        for btn in [self.btn_save_phrase,self.btn_add_word,self.btn_print,self.btn_phrases,self.btn_read]:
+
             btn.setObjectName("actionButton")
-            btn.setMinimumHeight(40)
+
+            btn.setMinimumHeight(30)
+            btn.setMaximumHeight(50)
+
+            btn.setIconSize(QSize(18, 18))
+
+            btn.setStyleSheet("""
+                font-size: 16px;
+                padding: 2px;
+                margin: 2px;
+            """)
+
+            btn.setSizePolicy(
+                QSizePolicy.Expanding,
+                QSizePolicy.Fixed
+            )
+
             toolbar_layout.addWidget(btn)
 
-        btn_save_phrase.setIcon(QIcon("icons/save_phrase.png"))
-        btn_add_word.setIcon(QIcon("icons/save.png"))
-        btn_print.setIcon(QIcon("icons/print.png"))
-        btn_phrases.setIcon(QIcon("icons/frases.png"))
-        btn_read.setIcon(QIcon("icons/read.png"))
+        self.btn_save_phrase.setIcon(QIcon("icons/save_phrase.png"))
+        self.btn_add_word.setIcon(QIcon("icons/add_word.png"))
+        self.btn_print.setIcon(QIcon("icons/print.png"))
+        self.btn_phrases.setIcon(QIcon("icons/phrases.png"))
+        self.btn_read.setIcon(QIcon("icons/read.png"))
 
-        btn_save_phrase.setIconSize(QSize(80, 80))
-        btn_add_word.setIconSize(QSize(80, 80))
-        btn_print.setIconSize(QSize(80, 80))
-        btn_phrases.setIconSize(QSize(80, 80))
-        btn_read.setIconSize(QSize(80, 80))
+        for btn in [self.btn_save_phrase,self.btn_add_word,self.btn_print,self.btn_phrases,self.btn_read]:
+            btn.setIconSize(QSize(18, 18))
 
-        btn_save_phrase.clicked.connect(self.save_phrase)
-        btn_add_word.clicked.connect(self.add_current_word)
-        btn_phrases.clicked.connect(self.show_phrases)
-        btn_print.clicked.connect(self.print_text)
-        btn_read.clicked.connect(self.read_text)
+        self.btn_save_phrase.setIconSize(QSize(80, 80))
+        self.btn_add_word.setIconSize(QSize(80, 80))
+        self.btn_print.setIconSize(QSize(80, 80))
+        self.btn_phrases.setIconSize(QSize(80, 80))
+        self.btn_read.setIconSize(QSize(80, 80))
+
+        self.btn_save_phrase.clicked.connect(self.save_phrase)
+        self.btn_add_word.clicked.connect(self.add_current_word)
+        self.btn_phrases.clicked.connect(self.show_phrases)
+        self.btn_print.clicked.connect(self.print_text)
+        self.btn_read.clicked.connect(self.read_text)
 
 
         main_layout.addLayout(toolbar_layout)
@@ -420,6 +440,31 @@ class MainWindow(QMainWindow):
         dialog.setLayout(dialog_layout)
 
         dialog.exec_()
+
+    def resizeEvent(self, event):
+
+        super().resizeEvent(event)
+
+        # Tamaño proporcional de los botones superiores
+        button_height = self.height() * 0.06
+
+        for btn in [
+            self.btn_save_phrase,
+            self.btn_add_word,
+            self.btn_print,
+            self.btn_phrases,
+            self.btn_read
+        ]:
+            btn.setFixedHeight(int(button_height))
+
+            # Icono proporcional al botón
+            icon_size = int(button_height * 0.45)
+            btn.setIconSize(QSize(icon_size, icon_size))
+
+            # Texto proporcional
+            font = btn.font()
+            font.setPointSize(int(button_height * 0.25))
+            btn.setFont(font)
     
     def insert_phrase(self, phrase):
 
