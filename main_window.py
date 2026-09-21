@@ -113,11 +113,11 @@ class MainWindow(QMainWindow):
 
         self.btn_save_phrase= QPushButton("Guardar Frase")
         self.btn_add_word = QPushButton("Guardar palabra")
-        self.btn_print = QPushButton("Imprimir")
+        self.btn_copy = QPushButton("Copiar")
         self.btn_phrases = QPushButton("Frases")
         self.btn_read = QPushButton("Leer")
 
-        for btn in [self.btn_save_phrase,self.btn_add_word,self.btn_print,self.btn_phrases,self.btn_read]:
+        for btn in [self.btn_save_phrase,self.btn_add_word,self.btn_copy,self.btn_phrases,self.btn_read]:
 
             btn.setObjectName("actionButton")
 
@@ -141,23 +141,23 @@ class MainWindow(QMainWindow):
 
         self.btn_save_phrase.setIcon(QIcon("icons/save_phrase.png"))
         self.btn_add_word.setIcon(QIcon("icons/add_word.png"))
-        self.btn_print.setIcon(QIcon("icons/print.png"))
+        self.btn_copy.setIcon(QIcon("icons/copy.png"))
         self.btn_phrases.setIcon(QIcon("icons/phrases.png"))
         self.btn_read.setIcon(QIcon("icons/read.png"))
 
-        for btn in [self.btn_save_phrase,self.btn_add_word,self.btn_print,self.btn_phrases,self.btn_read]:
+        for btn in [self.btn_save_phrase,self.btn_add_word,self.btn_copy,self.btn_phrases,self.btn_read]:
             btn.setIconSize(QSize(18, 18))
 
         self.btn_save_phrase.setIconSize(QSize(80, 80))
         self.btn_add_word.setIconSize(QSize(80, 80))
-        self.btn_print.setIconSize(QSize(80, 80))
+        self.btn_copy.setIconSize(QSize(80, 80))
         self.btn_phrases.setIconSize(QSize(80, 80))
         self.btn_read.setIconSize(QSize(80, 80))
 
         self.btn_save_phrase.clicked.connect(self.save_phrase)
         self.btn_add_word.clicked.connect(self.add_current_word)
         self.btn_phrases.clicked.connect(self.show_phrases)
-        self.btn_print.clicked.connect(self.print_text)
+        self.btn_copy.clicked.connect(self.copy_text)
         self.btn_read.clicked.connect(self.read_text)
 
 
@@ -261,6 +261,11 @@ class MainWindow(QMainWindow):
     def delete_text(self):
         cursor = self.text_edit.textCursor()
         cursor.deletePreviousChar()
+
+    def clear_predictions(self):
+        for button in self.buttons:
+            button.setText("")
+            button.hide()    
     
     def delete_current_word(self):
 
@@ -287,7 +292,7 @@ class MainWindow(QMainWindow):
         predictions = self.predictor.get_suggestions(last_word)
         self.prediction_bar.update_predictions(predictions)
 
-    # ---------------- FILES ----------------
+    # ---------------- GUARDAR FRASE ----------------
     def save_phrase(self):
 
         text = self.text_edit.toPlainText().strip().lower()
@@ -306,6 +311,8 @@ class MainWindow(QMainWindow):
 
             with open("frases.txt", "a", encoding="utf-8") as f:
                 f.write(text + "\n")
+        
+        self.mostrar_confirmacion("Frase guardada")
 
     def save_file(self):
         file_name, _ = QFileDialog.getSaveFileName(self, "Guardar archivo", "", "Text Files (*.txt)")
@@ -451,7 +458,7 @@ class MainWindow(QMainWindow):
         for btn in [
             self.btn_save_phrase,
             self.btn_add_word,
-            self.btn_print,
+            self.btn_copy,
             self.btn_phrases,
             self.btn_read
         ]:
@@ -496,7 +503,7 @@ class MainWindow(QMainWindow):
             thread.start()
 
 
-    # ---------------- TRAINING ----------------
+    # ---------------- AÑADIR PALABRA ----------------
     def add_current_word(self):
         text = self.text_edit.toPlainText().lower()
 
@@ -510,17 +517,19 @@ class MainWindow(QMainWindow):
 
         self.predictor.rebuild(TrainingCorpus.get_default_text())
 
-    # ---------------- PRINT ----------------
-    def print_text(self):
-        printer = QPrinter()
-        dialog = QPrintDialog(printer, self)
+        self.mostrar_confirmacion("Palabra guardada")
+    
 
-        if dialog.exec_() == QPrintDialog.Accepted:
-            document = QTextDocument()
-            document.setPlainText(self.text_edit.toPlainText())
-            document.setDefaultFont(QFont("Arial", 36))
-            document.print_(printer)
+    # ---------------- COPIAR TEXTO ----------------
 
+    def copy_text(self):
+        text = self.text_edit.toPlainText()
+
+        if text:
+            QApplication.clipboard().setText(text)
+
+        self.mostrar_confirmacion("Texto copiado")
+                                            
 
     # ---------------- BORRAR FRASE ----------------
 
@@ -557,6 +566,40 @@ class MainWindow(QMainWindow):
         except Exception as e:
             print("Error borrando frase:", e)
 
+
+
+    # ---------------- MOSTRAR CONFIRMACION ----------------
+
+    def mostrar_confirmacion(self, mensaje):
+        self.confirmacion = QLabel(mensaje, self)
+
+        self.confirmacion.setAlignment(Qt.AlignCenter)
+
+        self.confirmacion.setFixedSize(
+            int(self.width() * 0.45),
+            int(self.height() * 0.18)
+        )
+
+        self.confirmacion.setStyleSheet("""
+            QLabel {
+                background-color: #333333;
+                color: white;
+                border-radius: 20px;
+                font-size: 32px;
+                font-weight: bold;
+            }
+        """)
+
+        # Centrar en la ventana
+        x = (self.width() - self.confirmacion.width()) // 2
+        y = (self.height() - self.confirmacion.height()) // 2
+
+        self.confirmacion.move(x, y)
+        self.confirmacion.raise_()
+        self.confirmacion.show()
+
+        # Desaparece después de 1,5 segundos
+        QTimer.singleShot(1500, self.confirmacion.hide)
 
 
 if __name__ == "__main__":
