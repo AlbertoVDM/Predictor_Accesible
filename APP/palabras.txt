@@ -42,5 +42,3 @@ casual
 futbol
 mechero
 
-cachimba
-giko

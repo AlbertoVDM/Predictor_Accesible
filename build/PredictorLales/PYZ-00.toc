@@ -1,4 +1,5 @@
-('C:\\Users\\Fran.martinez\\Desktop\\PredictorLales\\build\\PredictorLales\\PYZ-00.pyz',
+('Z:\\2. SERVICIOS\\2.5a AUTONOMÍA '
+ 'PERSONAL\\Alberto\\PredictorLales\\build\\PredictorLales\\PYZ-00.pyz',
  [('PyQt5',
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\PyQt5\\__init__.py',
    'PYMODULE'),
@@ -471,7 +472,8 @@
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\lzma.py',
    'PYMODULE'),
   ('main_window',
-   'C:\\Users\\Fran.martinez\\Desktop\\PredictorLales\\main_window.py',
+   'Z:\\2. SERVICIOS\\2.5a AUTONOMÍA '
+   'PERSONAL\\Alberto\\PredictorLales\\main_window.py',
    'PYMODULE'),
   ('mimetypes',
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\mimetypes.py',
@@ -570,10 +572,12 @@
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\pprint.py',
    'PYMODULE'),
   ('prediction_bar',
-   'C:\\Users\\Fran.martinez\\Desktop\\PredictorLales\\prediction_bar.py',
+   'Z:\\2. SERVICIOS\\2.5a AUTONOMÍA '
+   'PERSONAL\\Alberto\\PredictorLales\\prediction_bar.py',
    'PYMODULE'),
   ('predictor',
-   'C:\\Users\\Fran.martinez\\Desktop\\PredictorLales\\predictor.py',
+   'Z:\\2. SERVICIOS\\2.5a AUTONOMÍA '
+   'PERSONAL\\Alberto\\PredictorLales\\predictor.py',
    'PYMODULE'),
   ('py_compile',
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\py_compile.py',
@@ -673,7 +677,8 @@
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\tracemalloc.py',
    'PYMODULE'),
   ('training_corpus',
-   'C:\\Users\\Fran.martinez\\Desktop\\PredictorLales\\training_corpus.py',
+   'Z:\\2. SERVICIOS\\2.5a AUTONOMÍA '
+   'PERSONAL\\Alberto\\PredictorLales\\training_corpus.py',
    'PYMODULE'),
   ('typing',
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\typing.py',
@@ -694,7 +699,8 @@
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\urllib\\response.py',
    'PYMODULE'),
   ('virtual_keyboard',
-   'C:\\Users\\Fran.martinez\\Desktop\\PredictorLales\\virtual_keyboard.py',
+   'Z:\\2. SERVICIOS\\2.5a AUTONOMÍA '
+   'PERSONAL\\Alberto\\PredictorLales\\virtual_keyboard.py',
    'PYMODULE'),
   ('xml',
    'C:\\Users\\Fran.martinez\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\xml\\__init__.py',
